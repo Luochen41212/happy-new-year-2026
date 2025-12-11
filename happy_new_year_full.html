@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马年新年快乐！</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+        
+        /* 雪花效果 */
+        .snowflake {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* 烟花效果 */
+        .firework {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            background-color: #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1001;
+            animation: firework 2s ease-out forwards;
+        }
+        
+        @keyframes firework {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(10);
+                opacity: 0;
+            }
+        }
+        
+        /* 主容器 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 标题 */
+        h1 {
+            font-size: 3rem;
+            color: #e74c3c;
+            margin: 40px 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* 祝福卡片 */
+        .greeting-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin: 40px 0;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 祝福内容 */
+        .blessing {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            line-height: 2;
+        }
+        
+        .blessing p {
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .blessing p:hover {
+            transform: scale(1.1);
+            color: #e74c3c;
+        }
+        
+        /* 装饰元素 */
+        .decorations {
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .decoration {
+            font-size: 3rem;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .greeting-card {
+                padding: 20px;
+            }
+            
+            .blessing {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* 音乐播放器 */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1002;
+        }
+        
+        /* 版权信息 */
+        .footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎊 新年快乐！🎊</h1>
+        
+        <div class="greeting-card">
+            <div class="blessing">
+                <p>✨ 身体健康，万事如意</p>
+                <p>💰 财源广进，事业有成</p>
+                <p>🏮 家庭和睦，幸福美满</p>
+                <p>👨‍👩‍👧‍👦 阖家欢乐，笑口常开</p>
+                <p>🐎 马年大吉，马到成功</p>
+            </div>
+        </div>
+        
+        <div class="decorations">
+            <div class="decoration">🎈</div>
+            <div class="decoration">🎉</div>
+            <div class="decoration">🎁</div>
+            <div class="decoration">🎊</div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 马年新年祝福</p>
+        </div>
+    </div>
+    
+    <script>
+        // 创建雪花效果
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.style.left = Math.random() * window.innerWidth + 'px';
+            snowflake.style.width = snowflake.style.height = Math.random() * 8 + 4 + 'px';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+        
+        // 创建烟花效果
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * window.innerWidth + 'px';
+            firework.style.top = Math.random() * window.innerHeight * 0.5 + 'px';
+            firework.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            document.body.appendChild(firework);
+            
+            setTimeout(() => {
+                firework.remove();
+            }, 2000);
+        }
+        
+        // 定时创建雪花和烟花
+        setInterval(createSnowflake, 200);
+        setInterval(createFirework, 1000);
+        
+        // 页面加载完成时播放音效（可选）
+        window.addEventListener('load', function() {
+            // 可以在这里添加背景音乐播放代码
+        });
+        
+        // 添加触摸效果（移动端）
+        document.addEventListener('touchstart', function(e) {
+            createFirework();
+        });
+    </script>
+</body>
+</html>
